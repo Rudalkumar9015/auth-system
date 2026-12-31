@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Hello, {{.Name}}!</h2>
+    <p class="subtitle">You are signed in as <strong>{{.Email}}</strong>.</p>
+    <form action="/logout" method="POST">
+      <button type="submit" class="primary" style="background:#dc2626;">Logout</button>
+    </form>
+  </div>
+</body>
+</html>

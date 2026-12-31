@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Register a new account</p>
+    {{if .Error}}<div class="alert error">{{.Error}}</div>{{end}}
+    <form action="/signup" method="POST" onsubmit="return validateConfirmPassword(this)">
+      <div class="input-group">
+        <input type="text" name="name" placeholder="Full Name" required>
+      </div>
+      <div class="input-group">
+        <input type="email" name="email" placeholder="Email address" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="signupPass" name="password" placeholder="Password (min 6 chars)" minlength="6" required>
+        <button type="button" class="toggle-btn" onclick="togglePassword('signupPass', this)">Show</button>
+      </div>
+      <div class="input-group">
+        <input type="password" id="confirmPass" name="confirm_password" placeholder="Confirm Password" required>
+      </div>
+      <button type="submit" class="primary">Sign Up</button>
+    </form>
+    <div class="links">
+      <a href="/login">Already have an account? Sign In</a>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
